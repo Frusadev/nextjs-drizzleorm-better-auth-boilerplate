@@ -52,7 +52,7 @@ A comprehensive, production-ready template for building modern web applications 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Frusadev/nextjs-drizzleorm-better-auth-boilerplate
 cd nextjs-better-auth-drizzle-template
 ```
 
