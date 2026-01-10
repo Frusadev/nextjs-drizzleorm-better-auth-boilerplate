@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js 16 + Better Auth + Drizzle ORM Template
 
-## Getting Started
+A comprehensive, production-ready template for building modern web applications with Next.js 16, Better Auth, Drizzle ORM, and PostgreSQL.
 
-First, run the development server:
+## 🚀 Features
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Database**: [PostgreSQL](https://www.postgresql.org/) with [Drizzle ORM](https://orm.drizzle.team/)
+- **Authentication**: [Better Auth](https://www.better-auth.com/) with Email/Password, Magic Link, Google, and GitHub providers
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Email**: [React Email](https://react.email/) & [Nodemailer](https://nodemailer.com/)
+- **Type Safety**: Full TypeScript support with strict environment variable validation
+- **DB Migrations**: Automated migrations with Drizzle Kit
+- **Components**: [Shadcn UI](https://ui.shadcn.com/) compatible structure
+
+## 🛠️ Stack
+
+- **Frontend**: React 19, Next.js 16, Tailwind CSS 4
+- **Backend**: Next.js Server Actions
+- **Database**: PostgreSQL
+- **ORM**: Drizzle ORM
+- **Auth**: Better Auth (with Drizzle adapter)
+- **Email**: Nodemailer (with React Email templates)
+
+## 📂 Project Structure
+
+```
+├── app/                  # Next.js App Router
+│   ├── actions/          # Server Actions (Auth, etc.)
+│   ├── globals.css       # Global styles (Tailwind)
+│   ├── layout.tsx        # Root layout
+│   └── page.tsx          # Home page
+├── components/           # React Components
+│   ├── auth/             # Auth forms (Login, Register, Magic Link)
+│   ├── email-templates/  # React Email templates
+│   └── ui/               # Reusable UI components
+├── core/                 # Core business logic & configs
+│   ├── db/               # Database setup & migrations
+│   │   ├── migrations/   # SQL migration files
+│   │   ├── schemas/      # DB Schemas (modularized)
+│   │   └── setup.ts      # DB connection client
+│   └── services/         # External services (Email, etc.)
+├── lib/                  # Shared libraries & utilities
+│   ├── auth.ts           # Better Auth configuration
+│   ├── env.ts            # Environment variable validation
+│   └── utils.ts          # Helper functions
+└── public/               # Static assets
+```
+
+## ⚡ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <repository-url>
+cd nextjs-better-auth-drizzle-template
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+# or
+pnpm install
+# or
+bun install
+```
+
+### 3. Environment Setup
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in your environment variables in `.env.local`:
+
+- **Database**: URL for your PostgreSQL database.
+- **Better Auth**: Generate a secret (can use `openssl rand -base64 32`).
+- **OAuth**: Google/GitHub credentials if you plan to use social login.
+- **SMTP**: For Magic Links (use Mailpit or similar for local dev if needed).
+
+### 4. Database Setup
+
+This project uses Drizzle Kit for migrations.
+
+**Generate migrations** (if you changed schemas):
+```bash
+npm run db:generate
+```
+
+**Run migrations**:
+```bash
+npm run db:migrate
+```
+
+**Start Drizzle Studio** (to view/edit DB data):
+```bash
+npm run db:studio
+```
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the app.
+
+## 🔐 Authentication
+
+Authentication is handled by **Better Auth**. The configuration is located in `lib/auth.ts`.
+
+Supported methods:
+- **Email & Password**: Traditional login/signup.
+- **Magic Link**: Passwordless email login.
+- **Social Login**: Google & GitHub (requires configured Client IDs/Secrets).
+
+Database schemas for users, sessions, accounts, and verifications are defined in `core/db/schemas/auth/schemas.ts`.
+
+## 📧 Email System
+
+Emails are sent using `Nodemailer` with `React Email` templates.
+- **Templates**: Located in `components/email-templates/`.
+- **Service**: `core/services/email.ts`.
+- **Debug Mode**: If `DEBUG=true`, emails are sent to `localhost:1025` (useful for testing with [Mailpit](https://github.com/axllent/mailpit)).
+
+## 📦 Deployment
+
+### Database
+Ensure your production database URL is available (e.g., Neon, Supabase, Railway).
+
+### Build & Start
+```bash
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Env Variables
+Make sure all environment variables from `.env.example` are set in your production environment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🤝 Contributing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributions are welcome! Please feel free to submit a Pull Request.
