@@ -123,7 +123,7 @@ Database schemas for users, sessions, accounts, and verifications are defined in
 Emails are sent using `Nodemailer` with `React Email` templates.
 - **Templates**: Located in `components/email-templates/`.
 - **Service**: `core/services/email.ts`.
-- **Debug Mode**: If `DEBUG=true`, emails are sent to `localhost:1025` (useful for testing with [Mailpit](https://github.com/axllent/mailpit)).
+- **Debug Mode**: If `DEBUG=true`, emails are sent to `localhost:8025` (useful for testing with [MailHog](https://github.com/mailhog/MailHog)).
 
 ## 📦 Deployment
 
